@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.22)
+project(interpreter VERSION 1.0 DESCRIPTION "Lox interpreter in C++" LANGUAGES CXX)
+add_compile_options(-fsanitize=address,undefined -g)
+add_link_options(-fsanitize=address,undefined -g)
+include_directories(include)
+file(GLOB SOURCES "src/*.cpp")
+add_executable(lox-interpreter ${SOURCES})
